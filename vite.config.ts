@@ -1,8 +1,13 @@
-import vue from "@vitejs/plugin-vue";
-import { defineConfig } from "vite";
-import { intlayer, intlayerProxy } from "vite-intlayer";
+import tailwindcss from '@tailwindcss/vite';
+import vue from '@vitejs/plugin-vue';
+import { defineConfig } from 'vite';
+import { intlayer } from 'vite-intlayer';
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue(), intlayer(), intlayerProxy()],
+  resolve: { dedupe: ['vue'] },
+  // vue-intlayer ships `.vue` files: let Vite compile them for the renderer.
+  // The vue-i18n adapter imports vue-intlayer: bundled too, so both share
+  // one copy and one Intlayer client
+  ssr: { noExternal: ['vue-intlayer', '@intlayer/vue-i18n'] },
+  plugins: [vue(), intlayer(), tailwindcss()],
 });

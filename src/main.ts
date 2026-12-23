@@ -1,26 +1,30 @@
-import { createApp, h } from "vue";
-import { intlayer } from "vue-intlayer";
-import { intlayerMarkdown } from "vue-intlayer/markdown";
-import App from "./App.vue";
-import { router } from "./routes";
-import "./style.css";
+import { createWebHistory } from 'vue-router';
+import { createShowcaseApp } from './createApp';
+import './index.css';
 
-const app = createApp(App);
+/** `/fr/`, `/fr.html` and `/fr/index.html` are the page `/fr`. */
+const normalizePath = (path: string): string =>
+  path.replace(/(\/index)?\.html$|\/$/, '') || '/';
 
-// Add the router to the app
-app.use(router);
+/**
+ * Whether the root holds the pre-render of the current URL. A static host
+ * answers `/fr/nope` with `404.html` and `vite preview` with `index.html`:
+ * that HTML is of another URL, so it is rendered again, not hydrated.
+ */
+const isPrerenderedForLocation = (element: HTMLElement | null): boolean => {
+  const prerenderedPath = element?.dataset.prerenderedPath;
 
-app.use(intlayer);
+  return (
+    prerenderedPath !== undefined &&
+    normalizePath(prerenderedPath) === normalizePath(location.pathname)
+  );
+};
 
-app.use(intlayerMarkdown, {
-  components: {
-    h1: (props) =>
-      h("h1", { style: { color: "orange" }, ...props }, props.children),
-    ComponentDemo: () => h("div", { style: { background: "grey" } }, "DEMO"),
-    bold: (props) => h("strong", props),
-    code: (props) => h("code", props),
-  },
-});
+// The build pre-renders every locale: hydrate it. The dev server sends an
+// empty root, a 404 page the HTML of another URL: render it.
+const { app, router } = createShowcaseApp(
+  createWebHistory(),
+  isPrerenderedForLocation(document.getElementById('root'))
+);
 
-// Mount the app
-app.mount("#app");
+void router.isReady().then(() => app.mount('#root'));
