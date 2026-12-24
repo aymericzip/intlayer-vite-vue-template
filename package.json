@@ -14,28 +14,28 @@
     "db:seed": "bun db/seed.ts"
   },
   "dependencies": {
-    "@intlayer/analytics": "^10.0.0-canary.0",
-    "@intlayer/db": "^10.0.0-canary.0",
-    "@intlayer/vue-i18n": "^10.0.0-canary.0",
-    "intlayer": "^10.0.0-canary.0",
+    "@intlayer/analytics": "canary",
+    "@intlayer/db": "canary",
+    "@intlayer/vue-i18n": "canary",
+    "intlayer": "canary",
     "shiki": "4.8.2",
     "vue": "3.5.48",
     "vue-i18n": "11.5.3",
-    "vue-intlayer": "^10.0.0-canary.0",
+    "vue-intlayer": "canary",
     "vue-router": "5.7.6",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@intlayer/ai": "^10.0.0-canary.0",
+    "@intlayer/ai": "canary",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "^26",
     "@vitejs/plugin-vue": "6.1.2",
     "@vue/tsconfig": "0.9.1",
-    "intlayer-editor": "^10.0.0-canary.0",
+    "intlayer-editor": "canary",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vite": "8.4.5",
-    "vite-intlayer": "^10.0.0-canary.0",
+    "vite-intlayer": "canary",
     "vue-tsc": "3.4.3"
   }
 }
